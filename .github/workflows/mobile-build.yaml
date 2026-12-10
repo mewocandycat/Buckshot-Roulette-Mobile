@@ -43,6 +43,7 @@ jobs:
           unzip -q godot.zip
           mv Godot.app/Contents/MacOS/Godot Godot
           chmod +x Godot
+          codesign --force --sign - Godot
           cd -
           TEMPLATES_DIR="$HOME/Library/Application Support/Godot/export_templates/${GODOT_VERSION}.stable"
           mkdir -p "${TEMPLATES_DIR}"
