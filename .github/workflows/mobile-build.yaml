@@ -51,12 +51,14 @@ jobs:
           cp -R templates_unpacked/templates/* "${TEMPLATES_DIR}/"
 
       - name: Export iOS Xcode project (project only)
+        if: false
         run: |
           set -euxo pipefail
           mkdir -p "${EXPORT_DIR_IOS}"
           tools/godot/Godot --headless --path . --export-release "${EXPORT_PRESET_IOS}" "${EXPORT_DIR_IOS}"
 
       - name: Set iOS deployment target
+        if: false
         run: |
           set -euxo pipefail
           PROJ_BUNDLE="$(/usr/bin/find "${EXPORT_DIR_IOS}/../" -maxdepth 4 -type d -name '*.xcodeproj' -print -quit || true)"
@@ -80,6 +82,7 @@ jobs:
           perl -0777 -pe "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = ${DEPLOYMENT_TARGET};/g" -i "${PBX}"
 
       - name: Build .xcarchive (unsigned)
+        if: false
         run: |
           set -euxo pipefail
           PROJ_BUNDLE="$(/usr/bin/find "${EXPORT_DIR_IOS}/../" -maxdepth 4 -type d -name '*.xcodeproj' -print -quit || true)"
@@ -111,6 +114,7 @@ jobs:
           test -d "${ARCHIVE_PATH}"
 
       - name: Create .ipa (unsigned)
+        if: false
         run: |
           set -euxo pipefail
 
